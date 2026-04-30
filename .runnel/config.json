@@ -1,0 +1,18 @@
+{
+  "notify": ".runnel/notify.sh",
+  "maxTurns": { "task": 100, "review": 50, "fix": 50 },
+  "model": { "spec": "opus", "design": "opus", "impl": "sonnet", "e2e": "sonnet" },
+  "reject": {
+    "default": { "on": ["critical", "high"], "maxRetries": 3 },
+    "impl": { "on": ["critical", "high", "medium"], "maxRetries": 3 }
+  },
+  "verify": { "impl": "pnpm lint:fix && pnpm check" },
+  "reviewers": {
+    "spec": ["clarity", "completeness", "consistency"],
+    "design": ["completeness", "consistency", "feasibility"],
+    "impl": ["context", "correctness", "maintainability"],
+    "e2e": []
+  },
+  "branchPolicy": { "protected": ["main", "dev"] },
+  "worktree": "always"
+}

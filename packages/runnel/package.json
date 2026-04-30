@@ -1,0 +1,23 @@
+{
+  "name": "runnel",
+  "version": "0.1.0",
+  "description": "A claude -p based task orchestrator",
+  "type": "module",
+  "bin": {
+    "runnel": "dist/runnel.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "lint:oxlint": "oxlint --config ../../oxlint.json src/",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run lint:oxlint && pnpm run test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

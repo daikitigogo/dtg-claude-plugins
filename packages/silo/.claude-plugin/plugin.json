@@ -1,0 +1,5 @@
+{
+  "name": "silo",
+  "description": "Create and manage silos — atomic, project-scoped knowledge skills that Claude auto-consults during relevant tasks.",
+  "version": "0.1.0"
+}

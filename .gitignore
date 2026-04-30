@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+coverage/
+demo/
+!packages/runnel/e2e/fixtures/demo/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.docker/docker-compose.override.yml
+
+# Japanese localization files (local-only, not distributed)
+packages/runnel/**/*.ja.md
+!packages/runnel/README.ja.md

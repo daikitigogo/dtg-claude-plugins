@@ -1,0 +1,5 @@
+{
+  "name": "runnel",
+  "description": "A claude -p based task orchestrator. Executes tasks serially per manifest.json and manages review-reject loops.",
+  "version": "0.1.0"
+}

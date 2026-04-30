@@ -1,0 +1,25 @@
+name: dtg-plugins
+services:
+  claude:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_MAJOR: "24"  # .npmrc の use-node-version と合わせる。変更時はここを更新してから docker compose build
+    volumes:
+      - ${PWD}:${PWD}              # ホストと同じパスでマウント → セッション継続可能
+      - ${HOME}/.claude:/home/ubuntu/.claude
+      - ${HOME}/.claude:${HOME}/.claude              # ホストHOMEパスでもアクセス可能にする
+      - ${HOME}/.claude.json:/home/ubuntu/.claude.json  # オンボーディング状態・OAuth アカウント情報
+      - ${HOME}/.claude.json:${HOME}/.claude.json
+      - ${HOME}/.config/gh:/home/ubuntu/.config/gh      # GitHub CLI 認証引き継ぎ
+      - ${HOME}/.config/gh:${HOME}/.config/gh
+      - ${SSH_AUTH_SOCK}:/run/ssh-agent.sock  # SSH エージェント転送 → git push 可能
+    environment:
+      - HOME=/home/ubuntu
+      - SSH_AUTH_SOCK=/run/ssh-agent.sock
+      - CLAUDE_CODE_NO_FLICKER=1
+    working_dir: ${PWD}            # ホストと同じ作業ディレクトリ
+    stdin_open: true
+    tty: true
+    user: "1000:1000"              # 明示的に固定 → 認証ファイル読み取り保証

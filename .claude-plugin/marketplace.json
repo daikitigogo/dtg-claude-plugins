@@ -1,0 +1,28 @@
+{
+  "name": "dtg-claude-plugins",
+  "owner": {
+    "name": "daikitigogo"
+  },
+  "plugins": [
+    {
+      "name": "runnel",
+      "source": "./packages/runnel",
+      "description": "A claude -p based task orchestrator. Executes tasks serially per manifest.json and manages review-reject loops.",
+      "version": "0.1.0",
+      "tags": [
+        "orchestration",
+        "automation"
+      ]
+    },
+    {
+      "name": "silo",
+      "source": "./packages/silo",
+      "description": "Create and manage silos — atomic, project-scoped knowledge skills that Claude auto-consults during relevant tasks.",
+      "version": "0.1.0",
+      "tags": [
+        "knowledge",
+        "skills"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ignorePatterns": ["tests/**", "**/*.test.*", "**/dist/**"],
+  "plugins": ["typescript", "import", "promise"],
+  "rules": {
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 100,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "no-await-in-loop": "off",
+    "max-params": ["error", { "max": 4 }],
+    "max-depth": ["error", { "max": 4 }],
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "import/no-cycle": "error",
+    "promise/no-multiple-resolved": "error",
+    "typescript/no-deprecated": "error"
+  }
+}

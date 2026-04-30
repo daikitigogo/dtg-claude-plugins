@@ -1,0 +1,17 @@
+name: Build runnel dist
+description: Build runnel and sync marketplace.json version
+
+runs:
+  using: composite
+  steps:
+    - run: pnpm run build
+      shell: bash
+      working-directory: packages/runnel
+
+    - name: Sync marketplace.json version
+      shell: bash
+      run: |
+        VERSION=$(jq -r '.version' packages/runnel/package.json)
+        jq --arg v "$VERSION" '(.plugins[] | select(.name == "runnel")).version = $v' \
+          .claude-plugin/marketplace.json > tmp.json
+        mv tmp.json .claude-plugin/marketplace.json

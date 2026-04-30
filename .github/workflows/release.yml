@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      runnel_released: ${{ steps.release.outputs['packages/runnel--release_created'] }}
+      runnel_tag: ${{ steps.release.outputs['packages/runnel--tag_name'] }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  build-and-commit:
+    needs: release-please
+    if: needs.release-please.outputs.runnel_released == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: pnpm/action-setup@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build runnel
+        uses: ./packages/runnel/.github/build-dist
+
+      - name: Commit dist and marketplace.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add packages/*/dist/ .claude-plugin/marketplace.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: rebuild dist and sync versions"
+          git push --no-verify
+
+  sync-dev:
+    needs: build-and-commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Merge main into dev
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge origin/main --no-edit || {
+            git merge --abort
+            gh pr create \
+              --base dev --head main \
+              --title "chore: sync main into dev" \
+              --body "Automatic sync after release. Please resolve conflicts manually."
+          }
+          git push --no-verify origin dev

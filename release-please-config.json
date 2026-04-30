@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/release-please-config.json",
+  "packages": {
+    "packages/runnel": {
+      "release-type": "node",
+      "component": "runnel",
+      "changelog-path": "CHANGELOG.md",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    },
+    "packages/silo": {
+      "release-type": "simple",
+      "component": "silo",
+      "changelog-path": "CHANGELOG.md",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Managed by /runnel:runnel-init — ignore per-run state, track per-task deliverables
+
+# Per-run state under runs/<name>/ is runtime artifacts (logs, status, prompts, etc.).
+runs/*/
+
+# Per-task deliverables under runs/<name>-outputs/ must be tracked for review.
+!runs/*-outputs/
+
+worktrees/
