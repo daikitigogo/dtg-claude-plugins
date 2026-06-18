@@ -15,7 +15,7 @@ jobs:
       runnel_released: ${{ steps.release.outputs['packages/runnel--release_created'] }}
       runnel_tag: ${{ steps.release.outputs['packages/runnel--tag_name'] }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: googleapis/release-please-action@v5
         id: release
@@ -28,7 +28,7 @@ jobs:
     if: needs.release-please.outputs.runnel_released == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
 
@@ -57,7 +57,7 @@ jobs:
     needs: build-and-commit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: dev
           fetch-depth: 0
